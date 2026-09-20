@@ -1,0 +1,235 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Invoice / Bill</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="invoice">
+      <h2 class="center">INVOICE / BILL</h2>
+
+      <div class="top">
+        <div>
+          <i>
+            <h3>FILTRATION ENGRS</h3>
+          </i>
+
+          <p>
+            NO 20A, KALAIGNER STREET RAJAJI AVENUE<br />
+            VALASARAVAKKAM,<br />
+            CHENNAI – 600087<br />
+            Ph:9444133319,9940094604 <br />
+            GSTN: 33AFYPM7211G2Z8
+          </p>
+        </div>
+        <div class="invoice-details">
+          <div class="detail-row">
+            <br />
+            <br />
+            <label>Invoice No:</label>
+            <textarea class="auto-expand invoice-no-box"></textarea>
+          </div>
+          <script>
+            document.addEventListener("input", function (e) {
+              if (e.target.classList.contains("auto-expand")) {
+                e.target.style.height = "25px";
+                e.target.style.height = e.target.scrollHeight + "px";
+              }
+            });
+          </script>
+          <div class="detail-row">
+            <label>Date:</label>
+            <input type="date" />
+          </div>
+
+          <div class="detail-row">
+            <label>Place of Supply:</label>
+            <textarea class="auto-expand"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <p class="address">
+        <strong>Address:</strong>
+        <textarea class="address-input auto-expand"></textarea>
+      </p>
+      <table class="items-table">
+        <colgroup>
+          <col />
+          <col />
+          <col />
+          <col />
+          <col />
+          <col />
+          <col class="rs-col" />
+          <col class="paise-col" />
+        </colgroup>
+
+        <thead>
+          <tr>
+            <th colspan="4" class="gstin-header">
+              <div>Party's GSTIN</div>
+              <textarea class="auto-expand"></textarea>
+            </th>
+
+            <th colspan="2">
+              Payment Terms<textarea class="auto-expand"></textarea>
+            </th>
+
+            <th colspan="2">Freight Charges (Paid/To Pay)</th>
+          </tr>
+
+          <tr>
+            <th colspan="4"></th>
+            <th colspan="2"></th>
+          </tr>
+
+          <tr>
+            <th>S.No</th>
+            <th>Items Description</th>
+            <th>HSN</th>
+            <th>Tax %</th>
+            <th>Qty</th>
+            <th>Unit Price</th>
+            <th>Rs</th>
+            <th>Paise</th>
+          </tr>
+        </thead>
+
+        <tbody id="items">
+          <tr>
+            <td>1</td>
+            <td>
+              <textarea class="auto-expand"></textarea>
+            </td>
+            <td><input /></td>
+            <td><input type="number" class="tax" /></td>
+            <td><input type="number" class="qty" /></td>
+            <td><input type="number" class="price" /></td>
+
+            <td class="rs">0</td>
+            <td class="ps">00</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button onclick="addRow()">+ Add Item</button>
+
+      <table class="bottom-table">
+        <!-- HEADER -->
+        <tr>
+          <td class="bank" colspan="2" rowspan="7">
+            <b>BANK DETAILS</b><br /><br />
+            <br />
+            Bank : HDFC BANK<br />
+            Valasaravakkam, Chennai - 87<br />
+            IFSC: HDFC0000024
+          </td>
+
+          <td colspan="3" class="tax-rate-header">
+            <b>Tax Rate</b>
+            <input type="number" class="tax-rate-input" />
+          </td>
+          <td colspan="2">Total</td>
+          <td id="topTotalRs">0</td>
+          <td id="topTotalPs">00</td>
+        </tr>
+
+        <!-- TAX ROW -->
+        <tr>
+          <td class="tax-horizontal">
+            <span>CGST</span>
+            <input id="cgst" type="number" placeholder="%" />
+            <div id="cgstValue">0</div>
+          </td>
+
+          <td class="tax-horizontal">
+            <span>SGST</span>
+            <input id="sgst" type="number" placeholder="%" />
+            <div id="sgstValue">0</div>
+          </td>
+
+          <td class="tax-horizontal">
+            <span>IGST</span>
+            <input id="igst" type="number" placeholder="%" />
+            <div id="igstValue">0</div>
+          </td>
+
+          <td colspan="2">P & F / Freight</td>
+
+          <td><input id="freightRsInput" type="number" /></td>
+          <td><input id="freightPsInput" type="number" /></td>
+        </tr>
+        <!-- BEFORE TAX -->
+        <tr>
+          <td colspan="3" class="tax-empty"></td>
+          <td colspan="2">Total Before Tax</td>
+          <td id="beforeTaxRs">0</td>
+          <td id="beforeTaxPs">00</td>
+        </tr>
+
+        <!-- TAX AMOUNT -->
+        <tr>
+          <td colspan="3" class="tax-empty"></td>
+          <td colspan="2">Total Tax Amount</td>
+          <td id="taxAmountRs">0</td>
+          <td id="taxAmountPs">00</td>
+        </tr>
+
+        <!-- AFTER TAX -->
+        <tr>
+          <td colspan="3" class="tax-empty"></td>
+          <td colspan="2">Total After Tax</td>
+          <td id="afterTaxRs">0</td>
+          <td id="afterTaxPs">00</td>
+        </tr>
+
+        <!-- OTHERS -->
+        <tr>
+          <td colspan="3" class="tax-empty"></td>
+          <td colspan="2">Others</td>
+          <td><input id="othersRsInput" type="number" value="0" /></td>
+          <td><input id="othersPsInput" type="number" value="00" /></td>
+        </tr>
+
+        <!-- AMOUNT IN WORDS + GRAND TOTAL -->
+        <tr>
+          <td colspan="3" class="tax-empty"></td>
+
+          <!-- Align under Others -->
+          <td colspan="2"><b>Grand Total</b></td>
+          <td id="grandTotalRs">0</td>
+          <td id="grandTotalPs">00</td>
+
+          <!-- empty cells to balance table -->
+        </tr>
+      </table>
+
+      <div class="amount-words">
+        <b>Amount in Words:</b>
+
+        <div class="word-line">
+          <span id="amountWordsLine1"></span>
+        </div>
+
+        <div class="word-line">
+          <span id="amountWordsLine2"></span>
+        </div>
+
+        <div class="word-line">
+          <span id="amountWordsLine3"></span>
+        </div>
+      </div>
+
+      <p class="sign">Authorised Signatory</p>
+
+      <div class="center">
+        <button onclick="window.print()">🖨 Print A4</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+the other parts changed... only the changes i suggested should be done but other
+columns got dusturbed

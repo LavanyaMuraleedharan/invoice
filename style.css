@@ -1,0 +1,290 @@
+body {
+  font-family: Arial;
+  background: #eee;
+}
+
+.invoice {
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+  padding: 20px;
+  margin: auto;
+}
+.invoice-no-box {
+  width: 150px;
+  min-height: 25px;
+  border: 2px solid black;
+  box-sizing: border-box;
+  padding: 3px 5px;
+  font-size: 14px;
+  font-weight: bold;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+}
+.invoice-details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.auto-expand {
+  width: 200px;
+  min-height: 25px;
+  height: 25px;
+
+  box-sizing: border-box;
+  resize: none;
+
+  overflow: hidden; /* NO SCROLLBAR */
+  border: 1px solid #999;
+
+  font-family: inherit;
+  font-size: 14px;
+  padding: 4px;
+}
+.detail-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.detail-row label {
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.detail-row input {
+  width: 200px;
+  height: 25px;
+  box-sizing: border-box;
+}
+.center {
+  text-align: center;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+}
+.address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.address strong {
+  margin-right: 5px;
+}
+.gstin-header {
+  padding: 4px;
+  vertical-align: top;
+}
+
+.gstin-header div {
+  margin-bottom: 5px;
+}
+
+.gstin-input {
+  width: 90%;
+  height: 25px;
+  box-sizing: border-box;
+  border: 1px solid black;
+  outline: none;
+  font-size: 14px;
+  padding: 2px 5px;
+}
+.address {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+}
+
+.address strong {
+  margin-right: 5px;
+  white-space: nowrap;
+}
+
+.address-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  border-bottom: 1px solid black; /* makes the typing line visible */
+
+  padding: 0;
+  margin: 0;
+
+  min-height: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.wide {
+  width: 60%;
+}
+.tax-empty {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+/* ---------- TABLE ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th,
+td {
+  border: 1px solid #000;
+  padding: 5px;
+  text-align: center;
+}
+
+/* Fix last columns width (Rs / Paise) */
+td:nth-last-child(2),
+td:nth-last-child(1),
+th:nth-last-child(2),
+th:nth-last-child(1) {
+  width: 70px;
+}
+
+/* ---------- INPUT ---------- */
+input {
+  width: 95%;
+  border: none;
+  text-align: center;
+}
+
+/* ---------- PRINT ---------- */
+@media print {
+  button {
+    display: none;
+  }
+  body {
+    background: none;
+  }
+}
+
+/* ---------- BOTTOM TABLE ---------- */
+.bottom-table {
+  table-layout: fixed;
+}
+/* Only Rs and Paise columns */
+/* Rs column */
+thead th:nth-child(7),
+tbody td.rs {
+  width: 12%;
+}
+
+/* Paise column */
+thead th:nth-child(8),
+tbody td.ps {
+  width: 6%;
+}
+
+/* ---------- TAX SECTION ---------- */
+.tax-box {
+  text-align: center;
+  font-size: 12px;
+  width: 90px;
+}
+
+.tax-box input {
+  width: 60px;
+  text-align: center;
+  margin-top: 3px;
+}
+
+.tax-box div {
+  margin-top: 4px;
+  font-weight: bold;
+  font-size: 11px;
+}
+.tax-horizontal {
+  vertical-align: middle;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.tax-horizontal span {
+  display: inline-block;
+  margin-right: 3px;
+}
+.tax-cell {
+  border-bottom: none !important;
+}
+.tax-horizontal input {
+  width: 37px;
+  height: 22px;
+  padding: 2px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.tax-horizontal div {
+  display: inline-block;
+  margin-left: 3px;
+}
+/* ---------- AMOUNT IN WORDS ---------- */
+.amount-box {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px;
+}
+.tax-rate-header {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.tax-rate-input {
+  width: 45px;
+  height: 22px;
+  margin-left: 8px;
+  padding: 2px;
+  box-sizing: border-box;
+  text-align: center;
+  border: 1px solid black;
+}
+/* clean flowing text (no blocking lines) */
+.amount-box div {
+  margin-top: 5px;
+}
+
+/* REMOVE all unwanted lines */
+.word-line {
+  border: none;
+  height: auto;
+}
+
+/* ---------- SIGN ---------- */
+.sign {
+  margin-top: 40px;
+  text-align: right;
+}
+/* ONLY change Rs and Paise columns */
+.items-table {
+  width: 100%;
+  table-layout: auto;
+}
+
+.items-table .rs-col {
+  width: 100px !important;
+}
+
+.items-table .paise-col {
+  width: 45px !important;
+}
+.detail-row label {
+  font-size: 18px;
+}
+
+.detail-row input[type="date"] {
+  font-size: 18px;
+}
