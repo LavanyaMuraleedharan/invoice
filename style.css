@@ -213,25 +213,10 @@ tbody td.ps {
   box-sizing: border-box;
 }
 
-.tax-horizontal span {
-  display: inline-block;
-  margin-right: 3px;
-}
 .tax-cell {
   border-bottom: none !important;
 }
-.tax-horizontal input {
-  width: 37px;
-  height: 22px;
-  padding: 2px;
-  box-sizing: border-box;
-  text-align: center;
-}
 
-.tax-horizontal div {
-  display: inline-block;
-  margin-left: 3px;
-}
 /* ---------- AMOUNT IN WORDS ---------- */
 .amount-box {
   text-align: left;
@@ -287,4 +272,88 @@ tbody td.ps {
 
 .detail-row input[type="date"] {
   font-size: 18px;
+}
+/* A4 PRINT SETTINGS */
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .invoice-container {
+    width: 194mm;
+    min-height: 280mm;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  th,
+  td {
+    font-size: 10px;
+    padding: 4px;
+    word-wrap: break-word;
+  }
+
+  input {
+    font-size: 10px;
+    border: none;
+    background: transparent;
+  }
+
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  tr {
+    page-break-inside: avoid;
+  }
+}
+.company-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.company-logo {
+  width: 100px;
+  height: 70px;
+  object-fit: contain;
+  margin-bottom: 5px;
+}
+
+.tax-horizontal span {
+  display: block;
+  font-weight: bold;
+}
+
+.tax-horizontal input {
+  width: 55px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.tax-horizontal div {
+  text-align: center;
 }
