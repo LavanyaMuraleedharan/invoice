@@ -103,7 +103,36 @@ function updateAmountInWords(total) {
     .slice(chunkSize * 2)
     .join(" ");
 }
+function calculateTaxes() {
+  // Get total amount before tax
+  let totalBeforeTax =
+    parseFloat(document.getElementById("totalBeforeTax").value) || 0;
 
+  // Get tax percentages
+  let cgst = parseFloat(document.getElementById("cgst").value) || 0;
+  let sgst = parseFloat(document.getElementById("sgst").value) || 0;
+  let igst = parseFloat(document.getElementById("igst").value) || 0;
+
+  // Calculate tax amounts
+  let cgstAmount = (totalBeforeTax * cgst) / 100;
+  let sgstAmount = (totalBeforeTax * sgst) / 100;
+  let igstAmount = (totalBeforeTax * igst) / 100;
+
+  // Display calculated values
+  document.getElementById("cgstValue").innerText = cgstAmount.toFixed(2);
+  document.getElementById("sgstValue").innerText = sgstAmount.toFixed(2);
+  document.getElementById("igstValue").innerText = igstAmount.toFixed(2);
+}
+
+// Listen for changes
+document.getElementById("cgst").addEventListener("input", calculateTaxes);
+document.getElementById("sgst").addEventListener("input", calculateTaxes);
+document.getElementById("igst").addEventListener("input", calculateTaxes);
+
+// Also recalculate when the pre-tax total changes
+document
+  .getElementById("totalBeforeTax")
+  .addEventListener("input", calculateTaxes);
 /* ---------- MAIN CALCULATION ---------- */
 function calculate() {
   let subtotal = 0;

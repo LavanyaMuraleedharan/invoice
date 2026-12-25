@@ -2,7 +2,18 @@ body {
   font-family: Arial;
   background: #eee;
 }
+.bank-info {
+  text-align: left;
+  vertical-align: top;
+  width: 250px;
+  min-width: 250px;
+  padding: 8px;
+  white-space: normal;
+}
 
+.invoice table {
+  table-layout: auto;
+}
 .invoice {
   width: 210mm;
   min-height: 297mm;
@@ -65,7 +76,36 @@ body {
 
 .top {
   display: flex;
+  flex-direction: row;
   justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.company-brand {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.company-gst {
+  font-size: 14px;
+  margin-left: 80px;
+}
+.invoice-details {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  margin-bottom: 10px;
 }
 .address {
   display: flex;
@@ -337,10 +377,11 @@ tbody td.ps {
 }
 
 .company-logo {
-  width: 100px;
-  height: 70px;
+  width: 65px;
+  height: 60px;
   object-fit: contain;
-  margin-bottom: 5px;
+  position: relative;
+  top: -77px;
 }
 
 .tax-horizontal span {

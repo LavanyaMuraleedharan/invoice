@@ -1,59 +1,86 @@
+
 <!doctype html>
 <html>
-  <head>
+<head>
     <title>Invoice / Bill</title>
     <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="invoice">
-      <h2 class="center">INVOICE / BILL</h2>
-<div class="company-info">
+</head>
 
-  <img
-    src="logo.jpeg"
-    alt="Filtration Engrs Logo"
-    class="company-logo"
-  />
-      <div class="top">
-        <div>
-          <i>
-            <h3>FILTRATION ENGRS</h3>
-          </i>
+<body>
 
-          <p>
-            NO 20A, KALAIGNER STREET RAJAJI AVENUE<br />
-            VALASARAVAKKAM,<br />
-            CHENNAI – 600087<br />
-            Ph:9444133319,9940094604 <br />
+<div class="invoice">
+
+    <h2 class="center">INVOICE / BILL</h2>
+
+    <div class="company-info">
+
+        <!-- GSTN -->
+        <div class="company-gst">
+         
             GSTN: 33AFYPM7211G2Z8
-          </p>
         </div>
-        <div class="invoice-details">
-          <div class="detail-row">
-            <br />
-            <br />
-            <label>Invoice No:</label>
-            <textarea class="auto-expand invoice-no-box"></textarea>
-          </div>
-          <script>
-            document.addEventListener("input", function (e) {
-              if (e.target.classList.contains("auto-expand")) {
-                e.target.style.height = "25px";
-                e.target.style.height = e.target.scrollHeight + "px";
-              }
-            });
-          </script>
-          <div class="detail-row">
-            <label>Date:</label>
-            <input type="date" />
-          </div>
 
-          <div class="detail-row">
-            <label>Place of Supply:</label>
-            <textarea class="auto-expand"></textarea>
-          </div>
+        <div class="top">
+
+            <!-- LEFT SIDE: LOGO AND COMPANY DETAILS -->
+            <div class="company-brand">
+
+                <img
+                    src="logo.jpeg"
+                    alt="Filtration Engrs Logo"
+                    class="company-logo"
+                />
+
+                <div class="company-text">
+                  
+                  
+                    <h3>FILTRATION ENGRS</h3>
+
+                    <p>
+                        NO 20A, KALAIGNER STREET RAJAJI AVENUE<br />
+                        VALASARAVAKKAM,<br />
+                        CHENNAI – 600087<br />
+                        Ph:9444133319, 9940094604
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE: INVOICE DETAILS -->
+            <div class="invoice-details">
+
+                <div class="detail-row">
+                    <label>Invoice No:</label>
+                    <textarea class="auto-expand invoice-no-box"></textarea>
+                </div>
+
+                <div class="detail-row">
+                    <label>Date:</label>
+                    <input type="date" />
+                </div>
+
+                <div class="detail-row">
+                    <label>Place of Supply:</label>
+                    <textarea class="auto-expand"></textarea>
+                </div>
+
+            </div>
+
         </div>
-      </div>
+
+    </div>
+
+
+
+      <script>
+        document.addEventListener("input", function (e) {
+          if (e.target.classList.contains("auto-expand")) {
+            e.target.style.height = "25px";
+            e.target.style.height = e.target.scrollHeight + "px";
+          }
+        });
+      </script>
 
       <p class="address">
         <strong>Address:</strong>
@@ -124,14 +151,17 @@
       <table class="bottom-table">
         <!-- HEADER -->
         <tr>
-          <td class="bank" colspan="2" rowspan="7">
-            <b>BANK DETAILS</b><br /><br />
-            <br />
-            Bank : HDFC BANK<br />
-            Valasaravakkam, Chennai - 87<br />
-            IFSC: HDFC0000024
-          </td>
+        <td class="bank" colspan="2" rowspan="7">
+    <b>BANK DETAILS</b>
+    <br /><br />
 
+    <div class="bank-info">
+        Bank : HDFC BANK<br />
+        Valasaravakkam, Chennai - 87<br />
+        Account no: 002420000022421<br />
+        IFSC: HDFC0000024
+    </div>
+</td>
           <td colspan="3" class="tax-rate-header">
             <b>Tax Rate</b>
             <input type="number" class="tax-rate-input" />
@@ -144,19 +174,19 @@
         <!-- TAX ROW -->
         <tr>
           <td class="tax-horizontal">
-            <span>CGST 9%</span>
+            <span>CGST </span>
             <input id="cgst" type="number" placeholder="%" />
             <div id="cgstValue">0</div>
           </td>
 
           <td class="tax-horizontal">
-            <span>SGST 9%</span>
+            <span>SGST </span>
             <input id="sgst" type="number" placeholder="%" />
             <div id="sgstValue">0</div>
           </td>
 
           <td class="tax-horizontal">
-            <span>IGST 9%</span>
+            <span>IGST </span>
             <input id="igst" type="number" placeholder="%" />
             <div id="igstValue">0</div>
           </td>
@@ -233,8 +263,8 @@
         <button onclick="window.print()">🖨 Print A4</button>
       </div>
     </div>
+    </div>
 
     <script src="script.js"></script>
   </body>
 </html>
-
